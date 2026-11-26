@@ -1,0 +1,29 @@
+{
+  "actualizado": "2026-11-26",
+  "ofertas": [
+    {
+      "id": "ancheta-navidena",
+      "img": "img/ancheta.jpg",
+      "titulo": { "es": "Ancheta Navideña", "en": "Christmas Gift Basket" },
+      "detalle": {
+        "es": "Gaseosa, aceite, Maizena, galletas y más. Lleva gratis la bolsa navideña.",
+        "en": "Soda, cooking oil, cornstarch, cookies and more. Free Christmas bag included."
+      },
+      "precio": "$29.500",
+      "vence": "2026-11-30T23:59:59-05:00",
+      "mayores18": false
+    },
+    {
+      "id": "aguardiente-1050",
+      "img": "img/aguardiente.jpg",
+      "titulo": { "es": "Aguardiente Antioqueño 24° x 1050 ml", "en": "Aguardiente Antioqueño 24° x 1050 ml" },
+      "detalle": {
+        "es": "Gratis un Aguardiente Tetra 24° x 260 ml. Hasta agotar existencias.",
+        "en": "Free Aguardiente Tetra 24° x 260 ml. While supplies last."
+      },
+      "precio": "$57.000",
+      "vence": "",
+      "mayores18": true
+    }
+  ]
+}

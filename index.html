@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Depósito Jhon Gómez · Sahagún, Córdoba</title>
+<meta name="description" content="Víveres y abarrotes por mayor y al detal en Sahagún, Córdoba. Vea las ofertas y haga su pedido por WhatsApp.">
+<meta name="theme-color" content="#8f0c18">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Depósito Jhon Gómez · Sahagún, Córdoba">
+<meta property="og:description" content="Víveres y abarrotes por mayor y al detal. Ofertas de la semana y pedidos por WhatsApp.">
+<meta property="og:image" content="https://deposito-jhon-gomez.netlify.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://deposito-jhon-gomez.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://deposito-jhon-gomez.netlify.app/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#8f0c18;--rojo2:#c4151f;--oro:#ffcf3f;--verde:#1f8a3b;--crema:#fff8ec;--tinta:#241312;--gris:#6d5b58}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--crema);color:var(--tinta);overflow-x:hidden}
+h1,h2,h3,.anton{font-family:Anton,Impact,sans-serif;letter-spacing:.5px;font-weight:400}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0}
+/* header */
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(143,12,24,.96);color:#fff;backdrop-filter:blur(8px);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+header img{width:44px;height:44px;border-radius:50%;border:2px solid var(--oro)}
+header .nm{flex:1;line-height:1.1}
+header .nm b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;display:block}
+header .nm small{opacity:.85;font-size:12px}
+@media(max-width:420px){header .nm small{display:none}header .nm b{font-size:18px}}
+.lang{display:flex;border:2px solid var(--oro);border-radius:30px;overflow:hidden}
+.lang button{background:transparent;color:#fff;padding:5px 10px;font-weight:900;font-size:13px}
+.lang button.on{background:var(--oro);color:var(--rojo)}
+.btn-act{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:30px;padding:5px 10px;font-weight:700;font-size:12px}
+nav.tabs{position:sticky;top:60px;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--crema);border-bottom:1px solid #ecdcc8;scrollbar-width:none}
+nav.tabs a{white-space:nowrap;text-decoration:none;font-weight:900;font-size:14px;padding:7px 14px;border-radius:30px;background:#fff;border:1px solid #ead7c0;color:var(--rojo)}
+nav.tabs a.on{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+/* hero */
+.hero{position:relative;height:78vh;min-height:470px;max-height:720px;overflow:hidden;color:#fff}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1.4s ease}
+.slide.on{opacity:1;animation:kb 7s linear forwards}
+@keyframes kb{from{transform:scale(1.12) translateY(0)}to{transform:scale(1) translateY(-10px)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(90,5,12,.92) 85%)}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px 20px 30px;max-width:900px;margin:auto}
+.chip{display:inline-block;background:var(--oro);color:var(--rojo);font-weight:900;padding:4px 12px;border-radius:30px;font-size:13px;margin-bottom:10px;animation:pulso 2s infinite}
+@keyframes pulso{50%{transform:scale(1.06)}}
+.hero h1{font-size:clamp(40px,11vw,86px);line-height:.95;text-shadow:0 4px 18px rgba(0,0,0,.4)}
+.hero h1 span{color:var(--oro)}
+.hero p{font-size:18px;margin:10px 0 18px;max-width:560px}
+.cta{display:inline-block;background:var(--verde);color:#fff;font-weight:900;font-size:17px;padding:14px 24px;border-radius:40px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .2s}
+.cta:hover{transform:translateY(-3px)}
+.cta.sec{background:rgba(255,255,255,.16);border:2px solid #fff;margin-left:8px}
+.dots{position:absolute;right:18px;top:18px;z-index:3;display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5)}
+.dots i.on{background:var(--oro);width:24px;border-radius:6px}
+/* ticker */
+.ticker{background:var(--oro);color:var(--rojo);overflow:hidden;white-space:nowrap;font-family:Anton,sans-serif;font-size:20px;padding:8px 0}
+.ticker div{display:inline-block;animation:tk 26s linear infinite;padding-left:100%}
+@keyframes tk{to{transform:translateX(-100%)}}
+section{padding:36px 16px;max-width:1100px;margin:auto}
+.st{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:16px}
+.st h2{font-size:clamp(30px,7vw,46px);color:var(--rojo);line-height:1}
+.st small{color:var(--gris);font-weight:700}
+/* hoy */
+.hoy{background:linear-gradient(135deg,var(--rojo),var(--rojo2));color:#fff;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.hoy::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,207,63,.18);right:-80px;top:-90px;animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{transform:translate(-20px,20px)}}
+.hoy .fecha{font-family:Anton,sans-serif;font-size:26px}
+.hoy .hora{font-size:14px;opacity:.9}
+.hoy ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+.hoy li{background:rgba(255,255,255,.12);border-left:4px solid var(--oro);padding:9px 12px;border-radius:10px;font-weight:700}
+/* ofertas */
+.ofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.of{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 28px rgba(110,20,20,.14);display:flex;flex-direction:column;transform:translateY(30px);opacity:0;transition:all .7s}
+.of.vis{transform:none;opacity:1}
+.of .ph{position:relative;aspect-ratio:3/4;overflow:hidden}
+.of .ph img{width:100%;height:100%;object-fit:cover;transition:transform 6s}
+.of:hover .ph img{transform:scale(1.08)}
+.of .pr{position:absolute;left:12px;bottom:12px;background:var(--oro);color:var(--rojo);font-family:Anton,sans-serif;font-size:30px;padding:2px 14px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.of .b{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.of h3{font-size:24px;color:var(--rojo)}
+.cd{font-weight:900;color:var(--rojo2);font-size:14px}
+.m18{font-size:12px;color:var(--gris);border:1px dashed #d8b9a8;border-radius:8px;padding:6px 8px}
+.add{background:var(--rojo);color:#fff;font-weight:900;padding:12px;border-radius:14px;margin-top:auto;transition:background .2s}
+.add:hover{background:var(--rojo2)}
+.add.ok{background:var(--verde)}
+/* catálogo */
+.buscar{width:100%;padding:14px 18px;border-radius:40px;border:2px solid #e3cbb1;font:inherit;font-size:16px;background:#fff;margin-bottom:12px}
+.buscar:focus{outline:none;border-color:var(--rojo)}
+.modo{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.modo button{padding:9px 16px;border-radius:30px;background:#fff;border:2px solid var(--rojo);color:var(--rojo);font-weight:900}
+.modo button.on{background:var(--rojo);color:#fff}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;scrollbar-width:none}
+.cats button{white-space:nowrap;padding:7px 14px;border-radius:30px;background:#f3e3cf;color:var(--tinta);font-weight:700}
+.cats button.on{background:var(--oro);color:var(--rojo);font-weight:900}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.pd{background:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:1px solid #f0dfcb;animation:ent .45s both}
+@keyframes ent{from{opacity:0;transform:translateY(14px)}}
+.pd .i{flex:1}
+.pd .i b{display:block;font-size:15px}
+.pd .i small{color:var(--gris);font-size:12px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:50%;background:var(--rojo);color:#fff;font-weight:900;font-size:18px;line-height:1}
+.qty button.m{background:#f1dccb;color:var(--rojo)}
+.qty span{min-width:22px;text-align:center;font-weight:900}
+.nota{margin-top:12px;color:var(--gris);font-size:13px}
+/* por mayor */
+.mayor{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;background:var(--tinta);color:#fff}
+.mayor .ph{min-height:320px;background:url(img/tienda.jpg) center/cover}
+.mayor .t{padding:26px}
+.mayor h2{font-size:38px;color:var(--oro);line-height:1}
+.mayor p{margin:12px 0}
+.mayor ol{margin:0 0 18px 20px;display:grid;gap:6px}
+@media(max-width:720px){.mayor{grid-template-columns:1fr}.mayor .ph{min-height:220px}}
+/* galería */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.gal div{aspect-ratio:3/4;border-radius:16px;background-size:cover;background-position:center;transition:transform .4s;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.gal div:hover{transform:rotate(-1.5deg) scale(1.03)}
+/* visita */
+.vis-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:#fff;border-radius:18px;padding:18px;border:1px solid #f0dfcb}
+.card h3{color:var(--rojo);font-size:22px;margin-bottom:6px}
+.card a.l{display:inline-block;margin-top:10px;font-weight:900;color:var(--verde)}
+footer{background:var(--tinta);color:#f5e6d6;text-align:center;padding:26px 16px 120px;font-size:13px}
+footer b{color:var(--oro)}
+/* barra pedido */
+.barra{position:fixed;left:12px;right:12px;bottom:14px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--verde);color:#fff;border-radius:40px;padding:10px 10px 10px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .4s;max-width:620px;margin:auto}
+.barra.on{transform:none}
+.barra .c{flex:1;font-weight:900}
+.barra button{background:#fff;color:var(--verde);font-weight:900;padding:11px 18px;border-radius:30px}
+/* panel pedido */
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s}
+.velo.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--crema);border-radius:26px 26px 0 0;max-height:90vh;overflow:auto;padding:20px 18px 26px;transform:translateY(105%);transition:transform .4s;max-width:680px;margin:auto}
+.panel.on{transform:none}
+.panel h2{color:var(--rojo);font-size:32px}
+.lin{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #e2cdb6}
+.lin small{color:var(--gris)}
+.panel label{display:block;font-weight:900;margin:12px 0 4px;font-size:14px}
+.panel input,.panel textarea,.panel select{width:100%;padding:12px 14px;border-radius:14px;border:2px solid #e3cbb1;font:inherit;background:#fff}
+.panel .env{width:100%;background:var(--verde);color:#fff;font-weight:900;font-size:17px;padding:15px;border-radius:40px;margin-top:16px}
+.panel .cer{background:transparent;color:var(--gris);text-decoration:underline;margin-top:10px;width:100%}
+.toast{position:fixed;top:76px;left:50%;transform:translate(-50%,-30px);opacity:0;z-index:90;background:var(--tinta);color:#fff;padding:10px 18px;border-radius:30px;font-weight:700;transition:all .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo.png" alt="Logo Depósito Jhon Gómez">
+  <div class="nm"><b>Depósito Jhon Gómez</b><small data-t="lema">Economía, atención y tradición</small></div>
+  <button class="btn-act" id="btnAct" data-t="actualizar">Actualizar</button>
+  <div class="lang"><button data-l="es" class="on">ES</button><button data-l="en">EN</button></div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#hoy" data-t="tHoy">Hoy</a>
+  <a href="#ofertas" data-t="tOfertas">Ofertas</a>
+  <a href="#catalogo" data-t="tCatalogo">Catálogo</a>
+  <a href="#mayor" data-t="tMayor">Por mayor</a>
+  <a href="#visita" data-t="tVisita">Visítenos</a>
+</nav>
+
+<div class="hero" id="hero">
+  <div class="slide" style="background-image:url(img/tendera.jpg)"></div>
+  <div class="slide" style="background-image:url(img/tienda.jpg)"></div>
+  <div class="slide" style="background-image:url(img/sahagun.jpg)"></div>
+  <div class="slide" style="background-image:url(img/ancheta.jpg)"></div>
+  <div class="dots" id="dots"></div>
+  <div class="txt">
+    <span class="chip" data-t="chip">Sahagún, Córdoba</span>
+    <h1><span data-t="h1a">Víveres y abarrotes</span><br><span data-t="h1b">por mayor y al detal</span></h1>
+    <p data-t="heroP">Arme su pedido aquí y nos llega directo al WhatsApp. Le surtimos la casa y la tienda.</p>
+    <a class="cta" href="#catalogo" data-t="ctaPedir">Hacer mi pedido</a><a class="cta sec" href="#ofertas" data-t="ctaOfertas">Ver ofertas</a>
+  </div>
+</div>
+<div class="ticker"><div id="ticker"></div></div>
+
+<section id="hoy">
+  <div class="hoy">
+    <div class="fecha" id="fecha"></div>
+    <div class="hora" id="hora"></div>
+    <ul id="hoyLista"></ul>
+  </div>
+</section>
+
+<section id="ofertas">
+  <div class="st"><h2 data-t="tOfertas">Ofertas</h2><small id="ofAct"></small></div>
+  <div class="ofs" id="ofs"></div>
+</section>
+
+<section id="catalogo">
+  <div class="st"><h2 data-t="tCatalogo">Catálogo</h2><small data-t="catSub">Precio según cantidad, se lo confirmamos por WhatsApp</small></div>
+  <input class="buscar" id="buscar" type="search" placeholder="Buscar: arroz, aceite, jabón..." data-tp="buscar">
+  <div class="modo" id="modo">
+    <button data-m="detal" class="on" data-t="detal">Al detal</button>
+    <button data-m="mayor" data-t="mayorB">Por mayor (bulto, paca, caja)</button>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div class="prods" id="prods"></div>
+  <p class="nota" data-t="notaCat">¿No ve lo que busca? Escríbalo en las notas del pedido y se lo conseguimos.</p>
+</section>
+
+<section id="mayor">
+  <div class="mayor">
+    <div class="ph" role="img" aria-label="Tienda de barrio"></div>
+    <div class="t">
+      <h2 data-t="mayorT">Le surtimos su tienda</h2>
+      <p data-t="mayorP">Si tiene tienda, granero o negocio, compre por mayor y gane más. Así funciona:</p>
+      <ol>
+        <li data-t="m1">Cambie el catálogo a «Por mayor» y escoja sus productos.</li>
+        <li data-t="m2">Envíe el pedido por WhatsApp con el nombre de su negocio.</li>
+        <li data-t="m3">Le confirmamos precios por volumen y la entrega.</li>
+      </ol>
+      <a class="cta" href="#catalogo" id="irMayor" data-t="mayorCta">Pedir por mayor</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="st"><h2 data-t="galT">Así somos</h2></div>
+  <div class="gal">
+    <div style="background-image:url(img/tendera.jpg)"></div>
+    <div style="background-image:url(img/tienda.jpg)"></div>
+    <div style="background-image:url(img/sahagun.jpg)"></div>
+    <div style="background-image:url(img/ancheta.jpg)"></div>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="st"><h2 data-t="tVisita">Visítenos</h2></div>
+  <div class="vis-g">
+    <div class="card"><h3 data-t="dir">Dirección</h3><p>Calle 16 # 8 - 60<br>Sahagún, Córdoba</p>
+      <a class="l" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Calle+16+%238-60+Sahag%C3%BAn+C%C3%B3rdoba" data-t="mapa">Abrir en el mapa</a></div>
+    <div class="card"><h3>WhatsApp</h3><p>320 565 5447</p>
+      <a class="l" target="_blank" rel="noopener" href="https://wa.me/573205655447" data-t="escribir">Escribir ahora</a></div>
+    <div class="card"><h3 data-t="tel">Teléfono</h3><p>758 7523</p>
+      <a class="l" href="tel:+576047587523" data-t="llamar">Llamar</a></div>
+    <div class="card"><h3>Instagram</h3><p>@depositojhongomez</p>
+      <a class="l" target="_blank" rel="noopener" href="https://www.instagram.com/depositojhongomez/" data-t="seguir">Seguirnos</a></div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Depósito Jhon Gómez</b> · <span data-t="lema">Economía, atención y tradición</span></p>
+  <p style="margin-top:6px" data-t="ley">Prohibido el expendio de bebidas alcohólicas a menores de edad. El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986).</p>
+  <p style="margin-top:12px">Desarrollada por <b>Vibras Positivas HM</b> — Derechos de Autor Reservados.</p>
+</footer>
+
+<div class="barra" id="barra"><div class="c" id="barraC"></div><button id="verPedido" data-t="verPedido">Ver pedido</button></div>
+<div class="velo" id="velo"></div>
+<div class="panel" id="panel">
+  <h2 data-t="miPedido">Mi pedido</h2>
+  <div id="lineas"></div>
+  <label data-t="lNombre">Nombre</label><input id="fNombre" autocomplete="name">
+  <label data-t="lNegocio">Negocio (si compra por mayor)</label><input id="fNegocio">
+  <label data-t="lEntrega">Entrega</label>
+  <select id="fEntrega"><option value="dom" data-t="oDom">Domicilio</option><option value="rec" data-t="oRec">Recojo en el depósito</option></select>
+  <label data-t="lDir">Dirección y barrio</label><input id="fDir" autocomplete="street-address">
+  <label data-t="lNotas">Notas</label><textarea id="fNotas" rows="2"></textarea>
+  <button class="env" id="enviar" data-t="enviar">Enviar pedido por WhatsApp</button>
+  <button class="cer" id="cerrar" data-t="seguirComprando">Seguir comprando</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA='573205655447', TZ='America/Bogota';
+const T={
+es:{lema:'Economía, atención y tradición',actualizar:'Actualizar',tHoy:'Hoy',tOfertas:'Ofertas',tCatalogo:'Catálogo',tMayor:'Por mayor',tVisita:'Visítenos',chip:'Sahagún, Córdoba',h1a:'Víveres y abarrotes',h1b:'por mayor y al detal',heroP:'Arme su pedido aquí y nos llega directo al WhatsApp. Le surtimos la casa y la tienda.',ctaPedir:'Hacer mi pedido',ctaOfertas:'Ver ofertas',catSub:'Precio según cantidad, se lo confirmamos por WhatsApp',buscar:'Buscar: arroz, aceite, jabón...',detal:'Al detal',mayorB:'Por mayor (bulto, paca, caja)',notaCat:'¿No ve lo que busca? Escríbalo en las notas del pedido y se lo conseguimos.',mayorT:'Le surtimos su tienda',mayorP:'Si tiene tienda, granero o negocio, compre por mayor y gane más. Así funciona:',m1:'Cambie el catálogo a «Por mayor» y escoja sus productos.',m2:'Envíe el pedido por WhatsApp con el nombre de su negocio.',m3:'Le confirmamos precios por volumen y la entrega.',mayorCta:'Pedir por mayor',galT:'Así somos',dir:'Dirección',mapa:'Abrir en el mapa',escribir:'Escribir ahora',tel:'Teléfono',llamar:'Llamar',seguir:'Seguirnos',ley:'Prohibido el expendio de bebidas alcohólicas a menores de edad. El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986).',verPedido:'Ver pedido',miPedido:'Mi pedido',lNombre:'Nombre',lNegocio:'Negocio (si compra por mayor)',lEntrega:'Entrega',oDom:'Domicilio',oRec:'Recojo en el depósito',lDir:'Dirección y barrio',lNotas:'Notas',enviar:'Enviar pedido por WhatsApp',seguirComprando:'Seguir comprando',
+ todos:'Todos',agregar:'Agregar al pedido',agregado:'Agregado',vence:'Termina en',vencio:'Oferta terminada',agotar:'Hasta agotar existencias',m18:'Solo mayores de 18 años.',productos:'productos',vacio:'Su pedido está vacío.',faltaNombre:'Escriba su nombre, por favor.',faltaDir:'Escriba la dirección para el domicilio.',act:'Ofertas al día',hoyOf:'Oferta vigente',hoyUlt:'Último día de la oferta',hoyFin:'Quedan',dias:'días',hoyTip:'Haga su pedido y se lo confirmamos por WhatsApp.',hoyMayor:'¿Tiene tienda? Pregunte por precios por mayor.',actualizado:'Actualizado',unidad:'und',
+ tk:'PEDIDOS POR WHATSAPP 320 565 5447 · VENTAS AL POR MAYOR Y AL DETAL · CALLE 16 # 8-60 SAHAGÚN · '},
+en:{lema:'Savings, service and tradition',actualizar:'Refresh',tHoy:'Today',tOfertas:'Deals',tCatalogo:'Catalog',tMayor:'Wholesale',tVisita:'Visit us',chip:'Sahagún, Córdoba, Colombia',h1a:'Groceries & pantry',h1b:'wholesale and retail',heroP:'Build your order here and it goes straight to our WhatsApp. We stock your home and your shop.',ctaPedir:'Place my order',ctaOfertas:'See deals',catSub:'Price depends on quantity; we confirm it on WhatsApp',buscar:'Search: rice, oil, soap...',detal:'Retail',mayorB:'Wholesale (sack, pack, box)',notaCat:"Can't find it? Write it in the order notes and we'll get it for you.",mayorT:'We supply your shop',mayorP:'If you run a shop or a store, buy wholesale and earn more. How it works:',m1:'Switch the catalog to "Wholesale" and pick your products.',m2:'Send the order on WhatsApp with your business name.',m3:'We confirm volume prices and delivery.',mayorCta:'Order wholesale',galT:'Who we are',dir:'Address',mapa:'Open in maps',escribir:'Message us',tel:'Phone',llamar:'Call',seguir:'Follow us',ley:'Sale of alcoholic beverages to minors is prohibited. Excess alcohol is harmful to your health (Law 30 of 1986).',verPedido:'View order',miPedido:'My order',lNombre:'Name',lNegocio:'Business (for wholesale)',lEntrega:'Delivery',oDom:'Home delivery',oRec:'Pick up at the store',lDir:'Address and neighborhood',lNotas:'Notes',enviar:'Send order on WhatsApp',seguirComprando:'Keep shopping',
+ todos:'All',agregar:'Add to order',agregado:'Added',vence:'Ends in',vencio:'Deal ended',agotar:'While supplies last',m18:'Adults 18+ only.',productos:'items',vacio:'Your order is empty.',faltaNombre:'Please enter your name.',faltaDir:'Please enter the delivery address.',act:'Deals up to date',hoyOf:'Current deal',hoyUlt:'Last day of the deal',hoyFin:'Left',dias:'days',hoyTip:'Place your order and we confirm it on WhatsApp.',hoyMayor:'Own a shop? Ask for wholesale prices.',actualizado:'Updated',unidad:'pcs',
+ tk:'ORDERS ON WHATSAPP +57 320 565 5447 · WHOLESALE AND RETAIL · CALLE 16 # 8-60 SAHAGÚN · '}
+};
+// Catálogo de referencia (sin precios: se confirman por WhatsApp)
+const CAT=[
+ {c:{es:'Granos y arroz',en:'Rice & grains'},p:[['Arroz','Rice','lb / bulto 25 kg'],['Fríjol','Beans','lb / bulto'],['Lenteja','Lentils','lb / bulto'],['Garbanzo','Chickpeas','lb / bulto'],['Maíz pilado','Hominy corn','lb / bulto']]},
+ {c:{es:'Aceites y grasas',en:'Oils & fats'},p:[['Aceite','Cooking oil','botella / caja'],['Manteca','Lard','und / caja'],['Margarina','Margarine','und / caja']]},
+ {c:{es:'Azúcar, panela y café',en:'Sugar, panela & coffee'},p:[['Azúcar','Sugar','lb / bulto'],['Panela','Panela','und / paca'],['Café','Coffee','paquete / caja'],['Chocolate','Hot chocolate','pastilla / caja']]},
+ {c:{es:'Harinas y pastas',en:'Flour & pasta'},p:[['Harina de maíz','Corn flour','und / paca'],['Harina de trigo','Wheat flour','lb / bulto'],['Pastas','Pasta','und / paca'],['Maizena','Cornstarch','und / caja'],['Avena','Oats','und / paca']]},
+ {c:{es:'Lácteos',en:'Dairy'},p:[['Leche en polvo','Powdered milk','bolsa / paca'],['Leche larga vida','UHT milk','und / paca'],['Queso','Cheese','lb']]},
+ {c:{es:'Enlatados y salsas',en:'Canned & sauces'},p:[['Atún','Tuna','lata / caja'],['Sardinas','Sardines','lata / caja'],['Salsa de tomate','Ketchup','und / caja'],['Mayonesa','Mayonnaise','und / caja'],['Condimentos','Seasonings','und / caja']]},
+ {c:{es:'Galletas y mecato',en:'Cookies & snacks'},p:[['Galletas','Cookies','paquete / caja'],['Papas y paquetes','Chips & snacks','und / caja'],['Dulces','Candy','bolsa']]},
+ {c:{es:'Bebidas',en:'Drinks'},p:[['Gaseosa','Soda','und / paca'],['Agua','Water','und / paca'],['Jugos','Juices','und / paca'],['Cerveza','Beer','und / canasta']]},
+ {c:{es:'Aseo',en:'Cleaning'},p:[['Jabón en barra','Bar soap','und / paca'],['Detergente','Detergent','bolsa / paca'],['Límpido','Bleach','und / caja'],['Papel higiénico','Toilet paper','paca'],['Lavaloza','Dish soap','und / caja']]},
+ {c:{es:'Cuidado personal',en:'Personal care'},p:[['Crema dental','Toothpaste','und / caja'],['Champú','Shampoo','und / caja'],['Desodorante','Deodorant','und / caja'],['Toallas higiénicas','Sanitary pads','paquete / caja']]}
+];
+let L=localStorage.getItem('djg_lang')||'es', modo='detal', cat=-1, q='';
+let pedido=JSON.parse(localStorage.getItem('djg_pedido')||'{}');
+let OF={actualizado:'',ofertas:[]};
+const $=s=>document.querySelector(s), t=k=>T[L][k]||k;
+function guardar(){localStorage.setItem('djg_pedido',JSON.stringify(pedido))}
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function idioma(l){L=l;localStorage.setItem('djg_lang',l);document.documentElement.lang=l;
+ document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+ document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+ pintarTodo()}
+function pintarTodo(){const vig=OF.ofertas.filter(o=>!o.vence||new Date(o.vence)>new Date()).map(o=>(o.titulo[L]+' '+o.precio).toUpperCase()+' · ').join('');$('#ticker').textContent=(vig+t('tk')).repeat(3);hoy();ofertas();cats();prods();barra()}
+// HOY
+function ahoraBog(){return new Date()}
+function hoy(){const d=ahoraBog(),loc=L==='es'?'es-CO':'en-US';
+ const f=d.toLocaleDateString(loc,{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('#fecha').textContent=f.charAt(0).toUpperCase()+f.slice(1);
+ $('#hora').textContent=d.toLocaleTimeString(loc,{timeZone:TZ,hour:'numeric',minute:'2-digit'})+' · Sahagún (UTC-5)';
+ const li=[];
+ OF.ofertas.forEach(o=>{if(o.vence){const ms=new Date(o.vence)-d;if(ms<=0)return;const dd=Math.floor(ms/864e5);
+   li.push((dd<1?t('hoyUlt'):t('hoyOf'))+': '+o.titulo[L]+' '+o.precio+(dd>=1?' · '+t('hoyFin')+' '+dd+' '+t('dias'):''));}
+  else li.push(t('hoyOf')+': '+o.titulo[L]+' '+o.precio+' · '+t('agotar'))});
+ li.push(t('hoyTip'));li.push(t('hoyMayor'));
+ $('#hoyLista').innerHTML=li.map(x=>'<li>'+x+'</li>').join('')}
+// OFERTAS
+function restante(v){const ms=new Date(v)-new Date();if(ms<=0)return null;
+ const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+ return (d?d+'d ':'')+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s'}
+function ofertas(){const vig=OF.ofertas.filter(o=>!o.vence||new Date(o.vence)>new Date());
+ $('#ofAct').textContent=OF.actualizado?t('actualizado')+' '+new Date(OF.actualizado+'T12:00:00-05:00').toLocaleDateString(L==='es'?'es-CO':'en-US',{timeZone:TZ,day:'numeric',month:'short'}):'';
+ $('#ofs').innerHTML=vig.map(o=>{const k='of:'+o.id,en=pedido[k];return `<article class="of">
+  <div class="ph"><img src="${o.img}" alt="${o.titulo[L]}" loading="lazy"><span class="pr">${o.precio}</span></div>
+  <div class="b"><h3>${o.titulo[L]}</h3><p>${o.detalle[L]}</p>
+  <div class="cd" data-v="${o.vence||''}">${o.vence?t('vence')+' '+restante(o.vence):t('agotar')}</div>
+  ${o.mayores18?'<div class="m18">'+t('m18')+'</div>':''}
+  <button class="add ${en?'ok':''}" data-of="${o.id}">${en?t('agregado')+' ('+en.n+')':t('agregar')}</button></div></article>`}).join('');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
+ document.querySelectorAll('.of').forEach(e=>io.observe(e))}
+setInterval(()=>document.querySelectorAll('.cd[data-v]').forEach(e=>{if(!e.dataset.v)return;const r=restante(e.dataset.v);e.textContent=r?t('vence')+' '+r:t('vencio')}),1000);
+$('#ofs').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(!b)return;const o=OF.ofertas.find(x=>x.id===b.dataset.of);
+ const k='of:'+o.id;pedido[k]=pedido[k]||{n:0,es:o.titulo.es+' '+o.precio,en:o.titulo.en+' '+o.precio,u:''};pedido[k].n++;guardar();ofertas();barra();toast(t('agregado'))});
+// CATÁLOGO
+function cats(){$('#cats').innerHTML=`<button data-c="-1" class="${cat<0?'on':''}">${t('todos')}</button>`+CAT.map((c,i)=>`<button data-c="${i}" class="${cat===i?'on':''}">${c.c[L]}</button>`).join('')}
+function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function prods(){const out=[];CAT.forEach((c,ci)=>{if(cat>=0&&ci!==cat)return;c.p.forEach((p,pi)=>{const nm=L==='es'?p[0]:p[1];
+  if(q&&!norm(p[0]+' '+p[1]+' '+c.c.es).includes(norm(q)))return;const k=`p:${ci}:${pi}:${modo}`,n=pedido[k]?pedido[k].n:0;
+  const pres=p[2].split(' / ');const u=modo==='mayor'?(pres[1]||pres[0]):pres[0];
+  out.push(`<div class="pd"><div class="i"><b>${nm}</b><small>${c.c[L]} · ${u}</small></div>
+  <div class="qty">${n?`<button class="m" data-k="${k}" data-d="-1" aria-label="menos">−</button><span>${n}</span>`:''}<button data-k="${k}" data-d="1" data-nm="${p[0]}|${p[1]}" data-u="${u}" aria-label="más">+</button></div></div>`)})});
+ $('#prods').innerHTML=out.join('')}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=+b.dataset.c;cats();prods()});
+$('#buscar').addEventListener('input',e=>{q=e.target.value;prods()});
+$('#modo').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;modo=b.dataset.m;document.querySelectorAll('#modo button').forEach(x=>x.classList.toggle('on',x===b));prods()});
+$('#irMayor').addEventListener('click',()=>{modo='mayor';document.querySelectorAll('#modo button').forEach(x=>x.classList.toggle('on',x.dataset.m==='mayor'));prods()});
+$('#prods').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;
+ if(!pedido[k]){const [es,en]=b.dataset.nm.split('|');pedido[k]={n:0,es,en,u:b.dataset.u,mayor:k.endsWith(':mayor')}}
+ pedido[k].n+=d;if(pedido[k].n<=0)delete pedido[k];guardar();prods();barra()});
+// PEDIDO
+function total(){return Object.values(pedido).reduce((a,x)=>a+x.n,0)}
+function barra(){const n=total();$('#barra').classList.toggle('on',n>0);$('#barraC').textContent=n+' '+t('productos')}
+function lineas(){const ks=Object.keys(pedido);
+ $('#lineas').innerHTML=ks.length?ks.map(k=>{const x=pedido[k];return `<div class="lin"><div><b>${x[L]}</b><br><small>${x.u?(x.mayor?t('mayorB').split(' (')[0]:t('detal'))+' · '+x.u:''}</small></div>
+ <div class="qty"><button class="m" data-lk="${k}" data-d="-1">−</button><span>${x.n}</span><button data-lk="${k}" data-d="1">+</button></div></div>`}).join(''):'<p>'+t('vacio')+'</p>'}
+$('#lineas').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b)return;const k=b.dataset.lk;pedido[k].n+=+b.dataset.d;if(pedido[k].n<=0)delete pedido[k];guardar();lineas();barra();prods();ofertas()});
+function abrir(o){$('#panel').classList.toggle('on',o);$('#velo').classList.toggle('on',o);if(o)lineas()}
+$('#verPedido').onclick=()=>abrir(true);$('#velo').onclick=()=>abrir(false);$('#cerrar').onclick=()=>abrir(false);
+['fNombre','fNegocio','fDir'].forEach(id=>{const e=$('#'+id);e.value=localStorage.getItem('djg_'+id)||'';e.oninput=()=>localStorage.setItem('djg_'+id,e.value)});
+$('#fEntrega').onchange=e=>{$('#fDir').disabled=e.target.value==='rec'};
+$('#enviar').onclick=()=>{if(!total())return toast(t('vacio'));const nom=$('#fNombre').value.trim(),dir=$('#fDir').value.trim(),ent=$('#fEntrega').value;
+ if(!nom)return toast(t('faltaNombre'));if(ent==='dom'&&!dir)return toast(t('faltaDir'));
+ const f=new Date().toLocaleString('es-CO',{timeZone:TZ,dateStyle:'short',timeStyle:'short'});
+ let m=`*PEDIDO - Depósito Jhon Gómez*\n${f} (hora Colombia)\n\n*Cliente:* ${nom}\n`;
+ const neg=$('#fNegocio').value.trim();if(neg)m+=`*Negocio:* ${neg}\n`;
+ m+=`*Entrega:* ${ent==='dom'?'Domicilio - '+dir:'Recoge en el depósito'}\n\n`;
+ Object.values(pedido).forEach(x=>{m+=`- ${x.n} x ${x.es}${x.u?' ('+(x.mayor?'por mayor':'al detal')+', '+x.u+')':''}\n`});
+ const no=$('#fNotas').value.trim();if(no)m+=`\n*Notas:* ${no}\n`;
+ m+='\nPor favor confírmenme precios y total. Gracias.';
+ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank')};
+// HERO
+const sl=[...document.querySelectorAll('.slide')];let si=0;
+$('#dots').innerHTML=sl.map(()=>'<i></i>').join('');const dt=[...document.querySelectorAll('#dots i')];
+function slide(){sl.forEach((s,i)=>{s.classList.toggle('on',i===si);if(i===si){s.style.animation='none';s.offsetHeight;s.style.animation=''}});dt.forEach((d,i)=>d.classList.toggle('on',i===si));si=(si+1)%sl.length}
+slide();setInterval(slide,6000);
+// tabs activos
+const secs=['hoy','ofertas','catalogo','mayor','visita'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{let a=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<140)a=s});document.querySelectorAll('#tabs a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+a.id))},{passive:true});
+// datos
+async function cargar(forz,aviso){try{const r=await fetch('ofertas.json?'+(forz?Date.now():''),{cache:forz?'no-store':'default'});if(r.ok)OF=await r.json()}catch(e){}
+ const c=localStorage.getItem('djg_of');if(!OF.ofertas.length&&c)OF=JSON.parse(c);else localStorage.setItem('djg_of',JSON.stringify(OF));pintarTodo();if(aviso)toast(t('act'))}
+$('#btnAct').onclick=()=>cargar(true,true);
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>idioma(b.dataset.l));
+setInterval(hoy,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){hoy();cargar(true)}});
+idioma(L);cargar(true);
+const ajTabs=()=>$('#tabs').style.top=document.querySelector('header').offsetHeight+'px';ajTabs();addEventListener('resize',ajTabs);
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
