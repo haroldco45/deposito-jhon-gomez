@@ -130,6 +130,22 @@ section{padding:36px 16px;max-width:1100px;margin:auto}
 .card a.l{display:inline-block;margin-top:10px;font-weight:900;color:var(--verde)}
 footer{background:var(--tinta);color:#f5e6d6;text-align:center;padding:26px 16px 120px;font-size:13px}
 footer b{color:var(--oro)}
+.igg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ip{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 22px rgba(110,20,20,.12);display:flex;flex-direction:column;animation:ent .5s both}
+.ip .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee}
+.ip .ph img{width:100%;height:100%;object-fit:cover;transition:transform 5s}
+.ip:hover .ph img{transform:scale(1.08)}
+.ip .nuevo{position:absolute;top:10px;left:10px;background:var(--verde);color:#fff;font-weight:900;font-size:12px;padding:4px 10px;border-radius:20px;animation:pulso 1.6s infinite}
+.ip .vid{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-weight:900;font-size:12px;padding:4px 10px;border-radius:20px}
+.ip .pr{position:absolute;left:10px;bottom:10px;background:var(--oro);color:var(--rojo);font-family:Anton,sans-serif;font-size:24px;padding:2px 12px;border-radius:10px}
+.ip .b{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ip .b small{color:var(--gris);font-weight:700}
+.ip .b p{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ip .acc{display:flex;gap:8px;margin-top:auto}
+.ip .acc button,.ip .acc a{flex:1;text-align:center;font-weight:900;font-size:13px;padding:10px 6px;border-radius:12px;text-decoration:none}
+.ip .acc button{background:var(--rojo);color:#fff}
+.ip .acc a{background:#f3e3cf;color:var(--rojo)}
+.igsel{font-size:12px;color:var(--gris);margin-top:10px}
 /* barra pedido */
 .barra{position:fixed;left:12px;right:12px;bottom:14px;z-index:60;display:flex;align-items:center;gap:10px;background:var(--verde);color:#fff;border-radius:40px;padding:10px 10px 10px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .4s;max-width:620px;margin:auto}
 .barra.on{transform:none}
@@ -161,6 +177,7 @@ footer b{color:var(--oro)}
 <nav class="tabs" id="tabs">
   <a href="#hoy" data-t="tHoy">Hoy</a>
   <a href="#ofertas" data-t="tOfertas">Ofertas</a>
+  <a href="#instagram">Instagram</a>
   <a href="#catalogo" data-t="tCatalogo">Catálogo</a>
   <a href="#mayor" data-t="tMayor">Por mayor</a>
   <a href="#visita" data-t="tVisita">Visítenos</a>
@@ -192,6 +209,12 @@ footer b{color:var(--oro)}
 <section id="ofertas">
   <div class="st"><h2 data-t="tOfertas">Ofertas</h2><small id="ofAct"></small></div>
   <div class="ofs" id="ofs"></div>
+</section>
+
+<section id="instagram">
+  <div class="st"><h2 data-t="igT">Lo último en Instagram</h2><small id="igAct"></small></div>
+  <div class="igg" id="igg"></div>
+  <p class="igsel" data-t="igNota">Se actualiza solo con lo que el depósito publica en @depositojhongomez.</p>
 </section>
 
 <section id="catalogo">
@@ -273,10 +296,10 @@ const WA='573205655447', TZ='America/Bogota';
 const T={
 es:{lema:'Economía, atención y tradición',actualizar:'Actualizar',tHoy:'Hoy',tOfertas:'Ofertas',tCatalogo:'Catálogo',tMayor:'Por mayor',tVisita:'Visítenos',chip:'Sahagún, Córdoba',h1a:'Víveres y abarrotes',h1b:'por mayor y al detal',heroP:'Arme su pedido aquí y nos llega directo al WhatsApp. Le surtimos la casa y la tienda.',ctaPedir:'Hacer mi pedido',ctaOfertas:'Ver ofertas',catSub:'Precio según cantidad, se lo confirmamos por WhatsApp',buscar:'Buscar: arroz, aceite, jabón...',detal:'Al detal',mayorB:'Por mayor (bulto, paca, caja)',notaCat:'¿No ve lo que busca? Escríbalo en las notas del pedido y se lo conseguimos.',mayorT:'Le surtimos su tienda',mayorP:'Si tiene tienda, granero o negocio, compre por mayor y gane más. Así funciona:',m1:'Cambie el catálogo a «Por mayor» y escoja sus productos.',m2:'Envíe el pedido por WhatsApp con el nombre de su negocio.',m3:'Le confirmamos precios por volumen y la entrega.',mayorCta:'Pedir por mayor',galT:'Así somos',dir:'Dirección',mapa:'Abrir en el mapa',escribir:'Escribir ahora',tel:'Teléfono',llamar:'Llamar',seguir:'Seguirnos',ley:'Prohibido el expendio de bebidas alcohólicas a menores de edad. El exceso de alcohol es perjudicial para la salud (Ley 30 de 1986).',verPedido:'Ver pedido',miPedido:'Mi pedido',lNombre:'Nombre',lNegocio:'Negocio (si compra por mayor)',lEntrega:'Entrega',oDom:'Domicilio',oRec:'Recojo en el depósito',lDir:'Dirección y barrio',lNotas:'Notas',enviar:'Enviar pedido por WhatsApp',seguirComprando:'Seguir comprando',
  todos:'Todos',agregar:'Agregar al pedido',agregado:'Agregado',vence:'Termina en',vencio:'Oferta terminada',agotar:'Hasta agotar existencias',m18:'Solo mayores de 18 años.',productos:'productos',vacio:'Su pedido está vacío.',faltaNombre:'Escriba su nombre, por favor.',faltaDir:'Escriba la dirección para el domicilio.',act:'Ofertas al día',hoyOf:'Oferta vigente',hoyUlt:'Último día de la oferta',hoyFin:'Quedan',dias:'días',hoyTip:'Haga su pedido y se lo confirmamos por WhatsApp.',hoyMayor:'¿Tiene tienda? Pregunte por precios por mayor.',actualizado:'Actualizado',unidad:'und',
- tk:'PEDIDOS POR WHATSAPP 320 565 5447 · VENTAS AL POR MAYOR Y AL DETAL · CALLE 16 # 8-60 SAHAGÚN · '},
+ igT:'Lo último en Instagram',igNota:'Se actualiza solo con lo que el depósito publica en @depositojhongomez.',igPedir:'Pedir esto',igVer:'Ver en Instagram',igNuevo:'NUEVO',igVideo:'VIDEO',hoyIg:'Nuevo en Instagram',deIg:'Publicado en Instagram',tk:'PEDIDOS POR WHATSAPP 320 565 5447 · VENTAS AL POR MAYOR Y AL DETAL · CALLE 16 # 8-60 SAHAGÚN · '},
 en:{lema:'Savings, service and tradition',actualizar:'Refresh',tHoy:'Today',tOfertas:'Deals',tCatalogo:'Catalog',tMayor:'Wholesale',tVisita:'Visit us',chip:'Sahagún, Córdoba, Colombia',h1a:'Groceries & pantry',h1b:'wholesale and retail',heroP:'Build your order here and it goes straight to our WhatsApp. We stock your home and your shop.',ctaPedir:'Place my order',ctaOfertas:'See deals',catSub:'Price depends on quantity; we confirm it on WhatsApp',buscar:'Search: rice, oil, soap...',detal:'Retail',mayorB:'Wholesale (sack, pack, box)',notaCat:"Can't find it? Write it in the order notes and we'll get it for you.",mayorT:'We supply your shop',mayorP:'If you run a shop or a store, buy wholesale and earn more. How it works:',m1:'Switch the catalog to "Wholesale" and pick your products.',m2:'Send the order on WhatsApp with your business name.',m3:'We confirm volume prices and delivery.',mayorCta:'Order wholesale',galT:'Who we are',dir:'Address',mapa:'Open in maps',escribir:'Message us',tel:'Phone',llamar:'Call',seguir:'Follow us',ley:'Sale of alcoholic beverages to minors is prohibited. Excess alcohol is harmful to your health (Law 30 of 1986).',verPedido:'View order',miPedido:'My order',lNombre:'Name',lNegocio:'Business (for wholesale)',lEntrega:'Delivery',oDom:'Home delivery',oRec:'Pick up at the store',lDir:'Address and neighborhood',lNotas:'Notes',enviar:'Send order on WhatsApp',seguirComprando:'Keep shopping',
  todos:'All',agregar:'Add to order',agregado:'Added',vence:'Ends in',vencio:'Deal ended',agotar:'While supplies last',m18:'Adults 18+ only.',productos:'items',vacio:'Your order is empty.',faltaNombre:'Please enter your name.',faltaDir:'Please enter the delivery address.',act:'Deals up to date',hoyOf:'Current deal',hoyUlt:'Last day of the deal',hoyFin:'Left',dias:'days',hoyTip:'Place your order and we confirm it on WhatsApp.',hoyMayor:'Own a shop? Ask for wholesale prices.',actualizado:'Updated',unidad:'pcs',
- tk:'ORDERS ON WHATSAPP +57 320 565 5447 · WHOLESALE AND RETAIL · CALLE 16 # 8-60 SAHAGÚN · '}
+ igT:'Latest on Instagram',igNota:'Updates itself with what the store posts on @depositojhongomez.',igPedir:'Order this',igVer:'View on Instagram',igNuevo:'NEW',igVideo:'VIDEO',hoyIg:'New on Instagram',deIg:'Posted on Instagram',tk:'ORDERS ON WHATSAPP +57 320 565 5447 · WHOLESALE AND RETAIL · CALLE 16 # 8-60 SAHAGÚN · '}
 };
 // Catálogo de referencia (sin precios: se confirman por WhatsApp)
 const CAT=[
@@ -293,7 +316,12 @@ const CAT=[
 ];
 let L=localStorage.getItem('djg_lang')||'es', modo='detal', cat=-1, q='';
 let pedido=JSON.parse(localStorage.getItem('djg_pedido')||'{}');
-let OF={actualizado:'',ofertas:[]};
+let OF={actualizado:'',ofertas:[]}, IG={posts:[]};
+const esc=x=>String(x||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Ofertas automáticas: publicaciones de Instagram con precio (últimos 10 días o con fecha de vencimiento)
+function ofIg(){const ya=new Set(OF.ofertas.map(o=>o.precio));const now=new Date();return IG.posts.filter(p=>p.precio&&!ya.has(p.precio)&&(p.vence?new Date(p.vence)>now:(now-new Date(p.fecha))<864e6)).map(p=>({id:'ig-'+p.id,img:p.img,titulo:{es:p.titulo||'Oferta',en:p.titulo||'Deal'},detalle:{es:t2('es','deIg'),en:t2('en','deIg')},precio:p.precio,vence:p.vence||'',mayores18:/aguardiente|ron|cerveza|whisky|licor|vino|guaro/i.test(p.texto)}))}
+function t2(l,k){return T[l][k]}
+function todasOf(){return OF.ofertas.concat(ofIg())}
 const $=s=>document.querySelector(s), t=k=>T[L][k]||k;
 function guardar(){localStorage.setItem('djg_pedido',JSON.stringify(pedido))}
 function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
@@ -302,7 +330,7 @@ function idioma(l){L=l;localStorage.setItem('djg_lang',l);document.documentEleme
  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
  pintarTodo()}
-function pintarTodo(){const vig=OF.ofertas.filter(o=>!o.vence||new Date(o.vence)>new Date()).map(o=>(o.titulo[L]+' '+o.precio).toUpperCase()+' · ').join('');$('#ticker').textContent=(vig+t('tk')).repeat(3);hoy();ofertas();cats();prods();barra()}
+function pintarTodo(){const vig=todasOf().filter(o=>!o.vence||new Date(o.vence)>new Date()).map(o=>(o.titulo[L]+' '+o.precio).toUpperCase()+' · ').join('');$('#ticker').textContent=(vig+t('tk')).repeat(3);hoy();ofertas();insta();cats();prods();barra()}
 // HOY
 function ahoraBog(){return new Date()}
 function hoy(){const d=ahoraBog(),loc=L==='es'?'es-CO':'en-US';
@@ -310,7 +338,8 @@ function hoy(){const d=ahoraBog(),loc=L==='es'?'es-CO':'en-US';
  $('#fecha').textContent=f.charAt(0).toUpperCase()+f.slice(1);
  $('#hora').textContent=d.toLocaleTimeString(loc,{timeZone:TZ,hour:'numeric',minute:'2-digit'})+' · Sahagún (UTC-5)';
  const li=[];
- OF.ofertas.forEach(o=>{if(o.vence){const ms=new Date(o.vence)-d;if(ms<=0)return;const dd=Math.floor(ms/864e5);
+ const nv=IG.posts.find(p=>(d-new Date(p.fecha))<1728e5);if(nv)li.push(t('hoyIg')+': '+esc(nv.titulo||nv.texto.slice(0,60)));
+ todasOf().forEach(o=>{if(o.vence){const ms=new Date(o.vence)-d;if(ms<=0)return;const dd=Math.floor(ms/864e5);
    li.push((dd<1?t('hoyUlt'):t('hoyOf'))+': '+o.titulo[L]+' '+o.precio+(dd>=1?' · '+t('hoyFin')+' '+dd+' '+t('dias'):''));}
   else li.push(t('hoyOf')+': '+o.titulo[L]+' '+o.precio+' · '+t('agotar'))});
  li.push(t('hoyTip'));li.push(t('hoyMayor'));
@@ -319,7 +348,7 @@ function hoy(){const d=ahoraBog(),loc=L==='es'?'es-CO':'en-US';
 function restante(v){const ms=new Date(v)-new Date();if(ms<=0)return null;
  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
  return (d?d+'d ':'')+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s'}
-function ofertas(){const vig=OF.ofertas.filter(o=>!o.vence||new Date(o.vence)>new Date());
+function ofertas(){const vig=todasOf().filter(o=>!o.vence||new Date(o.vence)>new Date());
  $('#ofAct').textContent=OF.actualizado?t('actualizado')+' '+new Date(OF.actualizado+'T12:00:00-05:00').toLocaleDateString(L==='es'?'es-CO':'en-US',{timeZone:TZ,day:'numeric',month:'short'}):'';
  $('#ofs').innerHTML=vig.map(o=>{const k='of:'+o.id,en=pedido[k];return `<article class="of">
   <div class="ph"><img src="${o.img}" alt="${o.titulo[L]}" loading="lazy"><span class="pr">${o.precio}</span></div>
@@ -330,8 +359,17 @@ function ofertas(){const vig=OF.ofertas.filter(o=>!o.vence||new Date(o.vence)>ne
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
  document.querySelectorAll('.of').forEach(e=>io.observe(e))}
 setInterval(()=>document.querySelectorAll('.cd[data-v]').forEach(e=>{if(!e.dataset.v)return;const r=restante(e.dataset.v);e.textContent=r?t('vence')+' '+r:t('vencio')}),1000);
-$('#ofs').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(!b)return;const o=OF.ofertas.find(x=>x.id===b.dataset.of);
+$('#ofs').addEventListener('click',e=>{const b=e.target.closest('[data-of]');if(!b)return;const o=todasOf().find(x=>x.id===b.dataset.of);
  const k='of:'+o.id;pedido[k]=pedido[k]||{n:0,es:o.titulo.es+' '+o.precio,en:o.titulo.en+' '+o.precio,u:''};pedido[k].n++;guardar();ofertas();barra();toast(t('agregado'))});
+function insta(){const loc=L==='es'?'es-CO':'en-US',now=new Date();
+ $('#igAct').textContent=IG.actualizado?t('actualizado')+' '+new Date(IG.actualizado).toLocaleString(loc,{timeZone:TZ,day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+ $('#instagram').style.display=IG.posts.length?'':'none';
+ $('#igg').innerHTML=IG.posts.map((p,i)=>`<article class="ip" style="animation-delay:${i*60}ms"><div class="ph"><img src="${esc(p.img)}" alt="${esc(p.titulo)}" loading="lazy">
+ ${(now-new Date(p.fecha))<1728e5?`<span class="nuevo">${t('igNuevo')}</span>`:''}${p.video?`<span class="vid">${t('igVideo')}</span>`:''}${p.precio?`<span class="pr">${esc(p.precio)}</span>`:''}</div>
+ <div class="b"><small>${new Date(p.fecha).toLocaleDateString(loc,{timeZone:TZ,day:'numeric',month:'long'})}</small><p>${esc(p.texto)}</p>
+ <div class="acc"><button data-ig="${esc(p.id)}">${t('igPedir')}</button><a href="${esc(p.url)}" target="_blank" rel="noopener">${t('igVer')}</a></div></div></article>`).join('')}
+$('#igg').addEventListener('click',e=>{const b=e.target.closest('[data-ig]');if(!b)return;const p=IG.posts.find(x=>x.id===b.dataset.ig);const k='ig:'+p.id;
+ const nm=(p.titulo||p.texto.slice(0,50))+(p.precio?' '+p.precio:'');pedido[k]=pedido[k]||{n:0,es:nm+' (Instagram)',en:nm+' (Instagram)',u:''};pedido[k].n++;guardar();barra();toast(t('agregado'))});
 // CATÁLOGO
 function cats(){$('#cats').innerHTML=`<button data-c="-1" class="${cat<0?'on':''}">${t('todos')}</button>`+CAT.map((c,i)=>`<button data-c="${i}" class="${cat===i?'on':''}">${c.c[L]}</button>`).join('')}
 function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
@@ -375,10 +413,11 @@ $('#dots').innerHTML=sl.map(()=>'<i></i>').join('');const dt=[...document.queryS
 function slide(){sl.forEach((s,i)=>{s.classList.toggle('on',i===si);if(i===si){s.style.animation='none';s.offsetHeight;s.style.animation=''}});dt.forEach((d,i)=>d.classList.toggle('on',i===si));si=(si+1)%sl.length}
 slide();setInterval(slide,6000);
 // tabs activos
-const secs=['hoy','ofertas','catalogo','mayor','visita'].map(id=>document.getElementById(id));
+const secs=['hoy','ofertas','instagram','catalogo','mayor','visita'].map(id=>document.getElementById(id));
 addEventListener('scroll',()=>{let a=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<140)a=s});document.querySelectorAll('#tabs a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+a.id))},{passive:true});
 // datos
-async function cargar(forz,aviso){try{const r=await fetch('ofertas.json?'+(forz?Date.now():''),{cache:forz?'no-store':'default'});if(r.ok)OF=await r.json()}catch(e){}
+async function cargar(forz,aviso){try{const ri=await fetch('instagram.json?'+(forz?Date.now():''),{cache:forz?'no-store':'default'});if(ri.ok){IG=await ri.json();localStorage.setItem('djg_ig',JSON.stringify(IG))}}catch(e){const c=localStorage.getItem('djg_ig');if(c)IG=JSON.parse(c)}
+ try{const r=await fetch('ofertas.json?'+(forz?Date.now():''),{cache:forz?'no-store':'default'});if(r.ok)OF=await r.json()}catch(e){}
  const c=localStorage.getItem('djg_of');if(!OF.ofertas.length&&c)OF=JSON.parse(c);else localStorage.setItem('djg_of',JSON.stringify(OF));pintarTodo();if(aviso)toast(t('act'))}
 $('#btnAct').onclick=()=>cargar(true,true);
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>idioma(b.dataset.l));

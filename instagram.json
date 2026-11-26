@@ -1,0 +1,62 @@
+{
+  "actualizado": "2026-11-26T17:45:00-05:00",
+  "fuente": "inicial",
+  "usuario": "depositojhongomez",
+  "posts": [
+    {
+      "id": "inicio-ancheta",
+      "texto": "Ancheta Navideña $29.500 lleva gratis la bolsa. Precio válido hasta el 30 de noviembre del 2026",
+      "video": false,
+      "url": "https://www.instagram.com/depositojhongomez/",
+      "fecha": "2026-11-25T12:00:00-05:00",
+      "titulo": "Ancheta Navideña",
+      "precio": "$29.500",
+      "vence": "2026-11-30T23:59:59-05:00",
+      "img": "img/ancheta.jpg"
+    },
+    {
+      "id": "inicio-tendera",
+      "texto": "Lo mejor de Sahagún en víveres y abarrotes",
+      "video": false,
+      "url": "https://www.instagram.com/depositojhongomez/",
+      "fecha": "2026-11-24T12:00:00-05:00",
+      "titulo": "Lo mejor de Sahagún en víveres y abarrotes",
+      "precio": null,
+      "vence": null,
+      "img": "img/tendera.jpg"
+    },
+    {
+      "id": "inicio-tienda",
+      "texto": "Le surtimos su tienda por mayor",
+      "video": false,
+      "url": "https://www.instagram.com/depositojhongomez/",
+      "fecha": "2026-11-23T12:00:00-05:00",
+      "titulo": "Le surtimos su tienda por mayor",
+      "precio": null,
+      "vence": null,
+      "img": "img/tienda.jpg"
+    },
+    {
+      "id": "inicio-sahagun",
+      "texto": "Creo en ti, Sahagún",
+      "video": false,
+      "url": "https://www.instagram.com/depositojhongomez/",
+      "fecha": "2026-11-22T12:00:00-05:00",
+      "titulo": "Creo en ti, Sahagún",
+      "precio": null,
+      "vence": null,
+      "img": "img/sahagun.jpg"
+    },
+    {
+      "id": "inicio-aguardiente",
+      "texto": "Aguardiente 24° x 1050 ml $57.000 gratis Aguardiente Tetra 24° x 260 ml. Hasta agotar existencias",
+      "video": false,
+      "url": "https://www.instagram.com/depositojhongomez/",
+      "fecha": "2026-11-21T12:00:00-05:00",
+      "titulo": "Aguardiente 24° x 1050 ml",
+      "precio": "$57.000",
+      "vence": null,
+      "img": "img/aguardiente.jpg"
+    }
+  ]
+}
